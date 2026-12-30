@@ -13,18 +13,21 @@ export default function SearchForm() {
 	};
 
 	return (
-		<form onSubmit={handleSubmit} className="relative w-44 md:w-80">
+		<form
+			onSubmit={handleSubmit}
+			className="flex w-44 items-center gap-2 border-b-2 border-ink pb-1.5 transition-colors focus-within:border-vermilion md:w-80"
+		>
 			<HugeiconsIcon
 				icon={Search01Icon}
 				size={16}
-				className="pointer-events-none absolute bottom-2 left-0 text-ink"
+				className="shrink-0 text-ink"
 			/>
 			<input
 				value={value}
 				onChange={(e) => setValue(e.target.value)}
 				placeholder="Search the archive"
 				aria-label="Search images"
-				className="w-full border-b-2 border-ink bg-transparent pb-1.5 pl-6 text-sm leading-5 font-bold tracking-[0.15em] text-ink uppercase transition-colors outline-none placeholder:font-medium placeholder:text-ink/35 focus:border-vermilion"
+				className="w-full bg-transparent text-sm leading-5 font-bold tracking-[0.15em] text-ink uppercase outline-none placeholder:font-medium placeholder:text-ink/35"
 			/>
 		</form>
 	);
