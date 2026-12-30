@@ -1,5 +1,3 @@
-import axios from "axios";
-
 const BASE_URL = "https://api.unsplash.com";
 
 const config = {
@@ -15,27 +13,31 @@ export type SearchResult = {
 	total_pages: number;
 };
 
+async function request<T>(url: string): Promise<T> {
+	const res = await fetch(url, config);
+	if (!res.ok) {
+		throw new Error(`Unsplash API error: ${res.status} ${res.statusText}`);
+	}
+	return (await res.json()) as T;
+}
+
 export async function fetchPhotos(page: number): Promise<SearchResult> {
-	const res = await axios.get(
+	const data = await request<Images>(
 		`${BASE_URL}/photos?per_page=${ITEMS_PER_PAGE}&page=${page}`,
-		config,
 	);
-	const hasNextPage = res.data.length === ITEMS_PER_PAGE;
-	return { results: res.data, total_pages: hasNextPage ? page + 1 : page };
+	const hasNextPage = data.length === ITEMS_PER_PAGE;
+	return { results: data, total_pages: hasNextPage ? page + 1 : page };
 }
 
 export async function fetchSearch(
 	query: string,
 	page: number,
 ): Promise<SearchResult> {
-	const res = await axios.get(
+	return request<SearchResult>(
 		`${BASE_URL}/search/photos?query=${query}&per_page=${ITEMS_PER_PAGE}&page=${page}`,
-		config,
 	);
-	return res.data;
 }
 
 export async function fetchPhotoById(id: string): Promise<Image> {
-	const res = await axios.get(`${BASE_URL}/photos/${id}`, config);
-	return res.data;
+	return request<Image>(`${BASE_URL}/photos/${id}`);
 }

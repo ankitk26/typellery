@@ -1,0 +1,26 @@
+minimumReleaseAge: 1440
+catalog:
+    vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+    vite-plus: 1.12.0
+overrides:
+    vite@*: "catalog:"
+minimumReleaseAgeExclude:
+    - vite-plus
+    - "@voidzero-dev/*"
+    - oxlint
+    - "@oxlint/*"
+    - tsrs
+    - "@tsrs/*"
+    - oxfmt
+    - "@oxfmt/*"
+    - vitest
+    - "@vitest/*"
+permissions:
+    "@tanstack/react-router":
+        skills: true
+    esbuild:
+        build: true
+    void:
+        skills: true
+    workerd:
+        build: true

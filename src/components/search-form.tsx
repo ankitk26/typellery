@@ -10,7 +10,7 @@ export default function SearchForm() {
 
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		navigate({ to: "/", search: { search: value, page: 1 } });
+		void navigate({ to: "/", search: { search: value, page: 1 } });
 	};
 
 	return (

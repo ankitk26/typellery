@@ -21,7 +21,7 @@ export default function Main() {
 
 	const setCurrentPage = (p: number | ((prev: number) => number)) => {
 		const newPage = typeof p === "function" ? p(page) : p;
-		navigate({
+		void navigate({
 			search: (prev: { search: string; page: number }) => ({
 				...prev,
 				page: newPage,
