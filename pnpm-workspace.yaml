@@ -18,6 +18,8 @@ minimumReleaseAgeExclude:
 permissions:
     "@tanstack/react-router":
         skills: true
+    "@ui-sdk/core":
+        skills: true
     esbuild:
         build: true
     void:

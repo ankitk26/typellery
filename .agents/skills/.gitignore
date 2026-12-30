@@ -1,6 +1,7 @@
 # pnpm
 /migrate-from-react-router
 /migrate-vite-cloudflare-to-void
+/pnpm-@ui-sdk+core-ui-sdk
 /react-router
 /router-query
 /void

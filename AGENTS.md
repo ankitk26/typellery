@@ -38,3 +38,15 @@ release. Add a tool name to select part of the graph. For example, run
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+<!--UI SDK START-->
+
+# Using ui-sdk for interactive components
+
+This project uses ui-sdk (Vercel's `@ui-sdk/react` + `@ui-sdk/core`) for interactive UI behaviors. Before using ui-sdk, follow the ui-sdk skill if it's installed, and read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read `rendering.md` next to it.
+
+- Import components from their own entries, e.g. `@ui-sdk/react/input` — never from the package root.
+- ui-sdk components render **no styles of their own**; this project's geometric styles live in the wrappers under `src/components/ui/` and in the composition classNames.
+- Base UI (`@base-ui/react`) was removed — do not reintroduce it.
+
+<!--UI SDK END-->
