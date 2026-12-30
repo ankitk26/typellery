@@ -17,12 +17,11 @@ export default function Main() {
 	const totalPages =
 		images.length === 0 && !isLoading ? page - 1 : (data?.total_pages ?? 0);
 
-	const setCurrentPage = (p: number | ((prev: number) => number)) => {
-		const newPage = typeof p === "function" ? p(page) : p;
+	const setCurrentPage = (p: number) => {
 		void navigate({
 			search: (prev: { search: string; page: number }) => ({
 				...prev,
-				page: newPage,
+				page: p,
 			}),
 		});
 	};
@@ -84,9 +83,9 @@ export default function Main() {
 					{totalPages > 1 && (
 						<div className="mt-12 flex justify-center">
 							<PagePagination
-								currentPage={page}
+								page={page}
 								totalPages={totalPages}
-								setCurrentPage={setCurrentPage}
+								onPageChange={setCurrentPage}
 							/>
 						</div>
 					)}
