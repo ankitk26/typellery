@@ -20,7 +20,7 @@ export default function SearchForm() {
 			<HugeiconsIcon
 				icon={Search01Icon}
 				size={16}
-				className="shrink-0 text-ink"
+				className="shrink-0 -translate-y-[0.8px] text-ink"
 			/>
 			<input
 				value={value}
