@@ -42,7 +42,7 @@ export default function Main() {
 				</div>
 			)}
 
-			{images.length > 0 && (
+			{images.length > 0 && totalPages > 1 && (
 				<div className="mb-8">
 					<PagePagination
 						currentPage={page}
@@ -70,13 +70,15 @@ export default function Main() {
 					) : (
 						<>
 							<ImagesGrid images={images} />
-							<div className="mt-12">
-								<PagePagination
-									currentPage={page}
-									totalPages={totalPages}
-									setCurrentPage={setCurrentPage}
-								/>
-							</div>
+							{totalPages > 1 && (
+								<div className="mt-12">
+									<PagePagination
+										currentPage={page}
+										totalPages={totalPages}
+										setCurrentPage={setCurrentPage}
+									/>
+								</div>
+							)}
 						</>
 					)}
 				</>
