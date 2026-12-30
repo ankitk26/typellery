@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface IProps {
 	image: Image;
@@ -26,40 +25,39 @@ export default function ImageItem({ image, index = 0 }: IProps) {
 		<Link
 			to="/images/$id"
 			params={{ id: image.id }}
-			className="group block"
+			className="reveal group block"
+			style={{ animationDelay: `${(index % 10) * 0.05}s` }}
 		>
-			<div
-				className="relative overflow-hidden rounded-xl border border-border/50 bg-muted shadow-sm transition-all duration-300 hover:border-border hover:shadow-xl"
-				style={{
-					aspectRatio: ratio,
-					animationDelay: `${(index % 7) * 0.06}s`,
-				}}
-			>
-				<img
-					src={image.urls.small}
-					srcSet={`${image.urls.small} 400w, ${src600(image.urls.small)} 600w, ${image.urls.regular} 1080w`}
-					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-					alt={image.description || `Photo by ${image.user.name}`}
-					loading={index < 4 ? "eager" : "lazy"}
-					decoding="async"
-					className="block h-full w-full object-cover transition-opacity duration-300"
-					onLoad={() => setLoaded(true)}
-					style={{ opacity: loaded ? 1 : 0 }}
-				/>
-				<div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent px-3 pt-10 pb-2.5">
-					<div className="flex items-center gap-2">
-						<Avatar className="h-6 w-6">
-							<AvatarImage src={image.user.profile_image.large} />
-							<AvatarFallback className="text-[10px] font-medium">
-								{image.user.name[0]}
-							</AvatarFallback>
-						</Avatar>
-						<span className="truncate text-xs font-medium text-white/90">
-							{image.user.name}
-						</span>
-					</div>
+			<figure className="border-2 border-ink bg-paper shadow-hard transition-all duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-hard-lg">
+				<div
+					className="relative overflow-hidden"
+					style={{ aspectRatio: ratio }}
+				>
+					<img
+						src={image.urls.small}
+						srcSet={`${image.urls.small} 400w, ${src600(image.urls.small)} 600w, ${image.urls.regular} 1080w`}
+						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+						alt={image.description || `Photo by ${image.user.name}`}
+						loading={index < 4 ? "eager" : "lazy"}
+						decoding="async"
+						className="block size-full object-cover transition-opacity duration-300"
+						onLoad={() => setLoaded(true)}
+						style={{ opacity: loaded ? 1 : 0 }}
+					/>
+					<span className="absolute top-0 left-0 bg-ink px-1.5 py-0.5 text-[10px] font-black tracking-[0.2em] text-cream">
+						N°{String(index + 1).padStart(2, "0")}
+					</span>
 				</div>
-			</div>
+				<figcaption className="flex items-center justify-between gap-2 border-t-2 border-ink px-3 py-2">
+					<span className="truncate text-xs font-bold tracking-[0.15em] text-ink uppercase">
+						{image.user.name}
+					</span>
+					<span
+						aria-hidden="true"
+						className="size-2 shrink-0 bg-vermilion transition-colors group-hover:bg-cobalt"
+					/>
+				</figcaption>
+			</figure>
 		</Link>
 	);
 }

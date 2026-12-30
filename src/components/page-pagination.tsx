@@ -1,12 +1,14 @@
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Button } from "@/components/ui/button";
 
 interface PagePaginationProps {
 	currentPage: number;
 	totalPages: number;
 	setCurrentPage: (page: number | ((prev: number) => number)) => void;
 }
+
+const cell =
+	"flex size-9 items-center justify-center text-xs font-bold transition-colors";
 
 export default function PagePagination({
 	currentPage,
@@ -43,58 +45,59 @@ export default function PagePagination({
 	const pages = buildPages();
 
 	return (
-		<div className="flex items-center justify-center gap-1">
-			<Button
-				variant="ghost"
-				size="icon"
-				className="h-8 w-8 rounded-full text-primary"
+		<nav
+			aria-label="Pagination"
+			className="inline-flex divide-x-2 divide-ink border-2 border-ink bg-cream shadow-hard-sm"
+		>
+			<button
+				type="button"
+				aria-label="Previous page"
+				className={`${cell} text-ink hover:bg-ink hover:text-cream disabled:pointer-events-none disabled:opacity-25`}
 				onClick={() =>
 					setCurrentPage((p: number) => Math.max(1, p - 1))
 				}
 				disabled={currentPage === 1}
 			>
-				<HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-			</Button>
+				<HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
+			</button>
 
-			<div className="flex gap-0.5">
-				{pages.map((page, i) => {
-					if (page === "...") {
-						return (
-							<span
-								key={`ellipsis_${i}`}
-								className="flex items-center px-1.5 text-xs text-muted-foreground"
-							>
-								...
-							</span>
-						);
-					}
-
-					const isCurrent = currentPage === page;
+			{pages.map((page, i) => {
+				if (page === "...") {
 					return (
-						<Button
-							key={`pagination_page_${page}`}
-							variant={isCurrent ? "default" : "ghost"}
-							size="icon"
-							className="h-8 w-8 rounded-full text-xs"
-							onClick={() => setCurrentPage(page as number)}
+						<span
+							key={`ellipsis_${i}`}
+							className={`${cell} text-ink/40`}
 						>
-							{page}
-						</Button>
+							…
+						</span>
 					);
-				})}
-			</div>
+				}
 
-			<Button
-				variant="ghost"
-				size="icon"
-				className="h-8 w-8 rounded-full text-primary"
+				const isCurrent = currentPage === page;
+				return (
+					<button
+						key={`pagination_page_${page}`}
+						type="button"
+						aria-current={isCurrent ? "page" : undefined}
+						className={`${cell} ${isCurrent ? "bg-ink text-cream" : "text-ink hover:bg-mustard"}`}
+						onClick={() => setCurrentPage(page as number)}
+					>
+						{page}
+					</button>
+				);
+			})}
+
+			<button
+				type="button"
+				aria-label="Next page"
+				className={`${cell} text-ink hover:bg-ink hover:text-cream disabled:pointer-events-none disabled:opacity-25`}
 				onClick={() =>
 					setCurrentPage((p: number) => Math.min(totalPages, p + 1))
 				}
 				disabled={currentPage === totalPages}
 			>
-				<HugeiconsIcon icon={ArrowRight01Icon} size={18} />
-			</Button>
-		</div>
+				<HugeiconsIcon icon={ArrowRight01Icon} size={16} />
+			</button>
+		</nav>
 	);
 }
