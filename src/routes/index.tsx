@@ -42,7 +42,7 @@ export default function Main() {
 				</h1>
 				{!isLoading && images.length > 0 && (
 					<span className="pb-0.5 text-xs font-bold tracking-[0.2em] text-ink/50 uppercase">
-						{images.length} plates
+						{images.length} images
 					</span>
 				)}
 			</div>
@@ -72,7 +72,7 @@ export default function Main() {
 						<span className="h-0.5 w-[130%] -rotate-45 bg-ink" />
 					</span>
 					<p className="font-heading text-2xl font-black tracking-[0.15em] text-ink uppercase">
-						No plates found
+						No images found
 					</p>
 					<p className="text-sm font-medium text-ink/60">
 						Try a different search term

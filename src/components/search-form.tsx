@@ -24,7 +24,7 @@ export default function SearchForm() {
 				onChange={(e) => setValue(e.target.value)}
 				placeholder="Search the archive"
 				aria-label="Search images"
-				className="w-full border-b-2 border-ink bg-transparent pb-2 pl-6 text-sm font-bold tracking-[0.15em] text-ink uppercase transition-colors outline-none placeholder:font-medium placeholder:text-ink/35 focus:border-vermilion"
+				className="w-full border-b-2 border-ink bg-transparent pb-1.5 pl-6 text-sm leading-5 font-bold tracking-[0.15em] text-ink uppercase transition-colors outline-none placeholder:font-medium placeholder:text-ink/35 focus:border-vermilion"
 			/>
 		</form>
 	);

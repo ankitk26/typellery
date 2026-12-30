@@ -48,7 +48,7 @@ export default function ImageDetails() {
 		return (
 			<div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-center">
 				<p className="font-heading text-2xl font-black tracking-[0.15em] text-ink uppercase">
-					Plate not found
+					Image not found
 				</p>
 				<p className="text-sm font-medium text-ink/60">
 					This image may have been removed.
