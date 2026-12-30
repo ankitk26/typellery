@@ -1,17 +1,16 @@
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import ImageStats from "@/components/image-stats";
 import UserHeader from "@/components/user-header";
 import { fetchPhotoById } from "@/lib/api";
+import { useResource } from "@/lib/use-resource";
 
 export default function ImageDetails() {
 	const { id } = useParams({ from: "/images/$id" });
-	const { data: current, isLoading } = useQuery({
-		queryKey: ["image", id],
-		queryFn: () => fetchPhotoById(id),
-	});
+	const { data: current, isLoading } = useResource(`photo:${id}`, () =>
+		fetchPhotoById(id),
+	);
 
 	if (isLoading || !current) {
 		return (

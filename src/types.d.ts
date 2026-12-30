@@ -1,6 +1,8 @@
 type Image = {
 	id: string;
 	description?: string;
+	width?: number;
+	height?: number;
 	urls: {
 		small: string;
 		regular: string;

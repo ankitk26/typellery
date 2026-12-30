@@ -1,27 +1,48 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Skeleton } from "@/components/ui/skeleton";
 
 interface IProps {
 	image: Image;
 	index?: number;
 }
 
+/**
+ * Small (400w) and regular (1080w) Unsplash variants share the same URL, so a
+ * 600w step is derived for crisp mid-size columns without over-downloading.
+ */
+function src600(url: string) {
+	return url.replace(/(?<=[?&])w=400(?=&|$)/, "w=600");
+}
+
 export default function ImageItem({ image, index = 0 }: IProps) {
 	const [loaded, setLoaded] = useState(false);
+	const ratio =
+		image.width && image.height
+			? `${image.width} / ${image.height}`
+			: "4 / 3";
 
 	return (
-		<Link to="/images/$id" params={{ id: image.id }} className="block">
+		<Link
+			to="/images/$id"
+			params={{ id: image.id }}
+			className="group block"
+		>
 			<div
-				className="group relative overflow-hidden rounded-xl border border-border/50 bg-card shadow-sm transition-all duration-300 hover:border-border hover:shadow-xl"
-				style={{ animationDelay: `${(index % 7) * 0.06}s` }}
+				className="relative overflow-hidden rounded-xl border border-border/50 bg-muted shadow-sm transition-all duration-300 hover:border-border hover:shadow-xl"
+				style={{
+					aspectRatio: ratio,
+					animationDelay: `${(index % 7) * 0.06}s`,
+				}}
 			>
-				{!loaded && <Skeleton className="absolute inset-0 z-10" />}
 				<img
-					src={image.urls.regular}
+					src={image.urls.small}
+					srcSet={`${image.urls.small} 400w, ${src600(image.urls.small)} 600w, ${image.urls.regular} 1080w`}
+					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 					alt={image.description || `Photo by ${image.user.name}`}
-					className="block w-full object-cover"
+					loading={index < 4 ? "eager" : "lazy"}
+					decoding="async"
+					className="block h-full w-full object-cover transition-opacity duration-300"
 					onLoad={() => setLoaded(true)}
 					style={{ opacity: loaded ? 1 : 0 }}
 				/>

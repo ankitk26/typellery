@@ -1,19 +1,17 @@
-import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import ImagesGrid from "@/components/images-grid";
 import PagePagination from "@/components/page-pagination";
 import { fetchPhotos, fetchSearch } from "@/lib/api";
+import { useResource } from "@/lib/use-resource";
 
 export default function Main() {
 	const { search, page } = useSearch({ from: "/" });
 	const navigate = useNavigate({ from: "/" });
 
-	const { data, isLoading } = useQuery({
-		queryKey: search
-			? ["images", "search", search, page]
-			: ["images", page],
-		queryFn: () => (search ? fetchSearch(search, page) : fetchPhotos(page)),
-	});
+	const { data, isLoading } = useResource(
+		`${search ? `s:${search}` : "p"}:${page}`,
+		() => (search ? fetchSearch(search, page) : fetchPhotos(page)),
+	);
 
 	const images = data?.results ?? [];
 	const totalPages =
